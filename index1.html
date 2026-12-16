@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Masaram Adithya Ram | DevOps Engineer</title>
+<meta name="description" content="Masaram Adithya Ram, DevOps Engineer: CI/CD with Jenkins, Docker, Kubernetes (k3s) and GPU AI infrastructure for a 90+ container platform.">
+<meta property="og:title" content="Masaram Adithya Ram | DevOps Engineer">
+<meta property="og:description" content="CI/CD, Docker, Kubernetes and GPU AI infrastructure. 90+ containers in production.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M14 32c0-6 4-10 9-10 8 0 10 20 18 20 5 0 9-4 9-10s-4-10-9-10c-8 0-10 20-18 20-5 0-9-4-9-10z' fill='none' stroke='%2322d3ee' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/space-grotesk@5/700.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jetbrains-mono@5/400.css">
+<style>
+:root{
+  --ink:#060a13; --panel:#0c1322; --panel2:#101a2e; --line:#1c2942; --line2:#26375a;
+  --text:#e8eef9; --soft:#c3cde1; --muted:#8593ad;
+  --cyan:#22d3ee; --blue:#3b82f6; --violet:#a78bfa; --amber:#fbbf24; --green:#34d399;
+  --sans:'Space Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+  --nav-h:68px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:var(--sans);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:rgba(34,211,238,.35)}
+a{color:inherit;text-decoration:none}
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.fallback-bg{position:fixed;inset:0;z-index:0;background:
+  radial-gradient(ellipse at 75% 35%,rgba(34,211,238,.16),transparent 50%),
+  radial-gradient(ellipse at 90% 60%,rgba(167,139,250,.14),transparent 50%),
+  linear-gradient(rgba(34,211,238,.05) 1px,transparent 1px) 0 0/48px 48px,
+  linear-gradient(90deg,rgba(34,211,238,.05) 1px,transparent 1px) 0 0/48px 48px,var(--ink)}
+.veil{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(ellipse at 30% 40%,rgba(6,10,19,.55),transparent 60%),linear-gradient(180deg,rgba(6,10,19,0) 0%,rgba(6,10,19,.35) 100%)}
+main,.content,footer{position:relative;z-index:2}
+
+/* progress + nav */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,var(--cyan),var(--violet));box-shadow:0 0 12px var(--cyan)}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;height:var(--nav-h);display:flex;justify-content:space-between;align-items:center;
+  padding:0 6vw;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.scrolled{background:rgba(6,10,19,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:15px}
+.logo .mark{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(34,211,238,.18),rgba(167,139,250,.18));border:1px solid var(--line2);color:var(--cyan);font-weight:700}
+.logo span{color:var(--muted)}
+.nav-links{display:flex;gap:6px;list-style:none;align-items:center}
+.nav-links a{display:block;padding:8px 14px;border-radius:8px;font-size:14.5px;color:var(--muted);transition:color .2s,background .2s}
+.nav-links a:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.nav-links a.active{color:var(--cyan);background:rgba(34,211,238,.08)}
+.nav-links .resume-btn{margin-left:8px;border:1px solid var(--cyan);color:var(--cyan)}
+.nav-links .resume-btn:hover{background:var(--cyan);color:#03121a}
+.menu-btn{display:none;width:42px;height:42px;border-radius:10px;border:1px solid var(--line2);background:rgba(12,19,34,.7);color:var(--text);cursor:pointer;place-items:center}
+.menu-btn svg{width:20px;height:20px}
+@media(max-width:900px){
+  .menu-btn{display:grid}
+  .nav-links{position:fixed;top:var(--nav-h);left:0;right:0;flex-direction:column;align-items:stretch;gap:4px;padding:14px 6vw 22px;
+    background:#060a13;border-bottom:1px solid var(--line);box-shadow:0 30px 60px rgba(0,0,0,.6);transform:translateY(-12px);opacity:0;visibility:hidden;pointer-events:none;transition:transform .25s,opacity .25s,visibility .25s}
+  nav.open .nav-links{transform:none;opacity:1;visibility:visible;pointer-events:auto}
+  nav.open{background:#060a13}
+  .nav-links a{padding:12px 14px;font-size:16px}
+  .nav-links .resume-btn{margin:6px 0 0;text-align:center}
+}
+
+section{padding:110px 6vw;max-width:1240px;margin:0 auto;scroll-margin-top:var(--nav-h)}
+.eyebrow{font-family:var(--mono);font-size:13px;color:var(--cyan);letter-spacing:.06em;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.eyebrow::after{content:'';height:1px;width:60px;background:linear-gradient(90deg,var(--cyan),transparent)}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.12;font-weight:700;letter-spacing:-.01em;margin-bottom:18px}
+h2 em{font-style:normal;background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);max-width:640px;font-size:17px}
+
+/* hero */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:calc(var(--nav-h) + 40px);max-width:1240px}
+.hero-inner{max-width:660px}
+.status{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;color:var(--green);
+  border:1px solid rgba(52,211,153,.35);background:rgba(52,211,153,.08);padding:7px 14px;border-radius:999px;margin-bottom:26px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green);animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.35}}
+.hello{font-family:var(--mono);color:var(--muted);font-size:15px;margin-bottom:10px}
+.hero h1{font-size:clamp(46px,7.6vw,98px);line-height:.98;font-weight:700;letter-spacing:-.025em}
+.hero h1 .grad{background:linear-gradient(90deg,var(--cyan),var(--blue) 45%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{font-family:var(--mono);font-size:clamp(15px,2vw,20px);color:var(--muted);margin:24px 0 26px;min-height:1.6em}
+.role b{color:var(--text);font-weight:400}
+.cursor{display:inline-block;width:10px;height:1.1em;background:var(--cyan);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lead{font-size:18px;color:var(--soft);max-width:600px}
+.lead b{color:var(--text);font-weight:500}
+.cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 22px;border-radius:11px;font-weight:600;font-size:15px;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:0;font-family:inherit}
+.btn svg{width:17px;height:17px}
+.btn.primary{background:linear-gradient(135deg,var(--cyan),var(--blue));color:#03121a;box-shadow:0 10px 30px rgba(34,211,238,.28)}
+.btn.ghost{border:1px solid var(--line2);background:rgba(12,19,34,.7);color:var(--text)}
+.btn:hover{transform:translateY(-3px)}
+.btn.primary:hover{box-shadow:0 16px 40px rgba(34,211,238,.38)}
+.socials{display:flex;gap:12px;margin-top:30px}
+.socials a{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;border:1px solid var(--line2);background:rgba(12,19,34,.6);color:var(--muted);transition:.2s}
+.socials a:hover{color:var(--cyan);border-color:var(--cyan);transform:translateY(-3px)}
+.socials svg{width:19px;height:19px}
+.scroll-ind{margin-top:56px;display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+.mouse{width:22px;height:34px;border:2px solid var(--line2);border-radius:12px;position:relative}
+.mouse::after{content:'';position:absolute;left:50%;top:6px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--cyan);animation:wheel 1.6s infinite}
+@keyframes wheel{to{transform:translateY(10px);opacity:0}}
+
+/* marquee */
+.marquee{position:relative;z-index:2;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(8,13,24,.75);overflow:hidden;padding:18px 0}
+.marquee-track{display:flex;gap:46px;width:max-content;animation:scroll 38s linear infinite;font-family:var(--mono);font-size:15px;color:var(--muted)}
+.marquee-track span{display:flex;align-items:center;gap:46px;white-space:nowrap}
+.marquee-track span::after{content:'◆';color:var(--cyan);font-size:9px}
+@keyframes scroll{to{transform:translateX(-50%)}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:16px}
+.stat{background:linear-gradient(160deg,rgba(16,26,46,.88),rgba(12,19,34,.88));border:1px solid var(--line);border-radius:16px;padding:24px 22px;
+  transition:transform .15s ease-out,border-color .3s;transform-style:preserve-3d;position:relative;overflow:hidden}
+.stat::before{content:'';position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,transparent,var(--c,var(--cyan)),transparent);opacity:.7}
+.stat:hover{border-color:var(--line2)}
+.stat .num{font-size:46px;font-weight:700;line-height:1;color:var(--c,var(--cyan))}
+.stat .lbl{font-size:14px;color:var(--muted);margin-top:10px}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:54px;align-items:center}
+.about-grid p{color:var(--soft);font-size:17px;margin-bottom:16px}
+.about-grid p b{color:var(--text);font-weight:500}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.fact{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:rgba(12,19,34,.75)}
+.fact small{display:block;font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-bottom:3px}
+.fact b{font-weight:500;font-size:15px}
+.terminal{background:rgba(4,8,15,.94);border:1px solid var(--line2);border-radius:14px;overflow:hidden;font-family:var(--mono);font-size:13.5px;
+  box-shadow:0 30px 70px rgba(0,0,0,.5),0 0 0 1px rgba(34,211,238,.05);transform:perspective(1000px) rotateY(-7deg) rotateX(3deg);transition:transform .5s}
+.terminal:hover{transform:perspective(1000px) rotateY(0) rotateX(0)}
+.term-bar{display:flex;align-items:center;gap:7px;padding:12px 14px;background:#0a111e;border-bottom:1px solid var(--line)}
+.term-bar i{width:11px;height:11px;border-radius:50%;background:#ef4444}
+.term-bar i:nth-child(2){background:#f59e0b}.term-bar i:nth-child(3){background:#22c55e}
+.term-bar span{margin-left:auto;color:var(--muted);font-size:12px}
+.term-body{padding:18px 20px;line-height:1.85;min-height:330px;white-space:pre-wrap;word-break:break-word}
+.t-p{color:var(--green)}.t-k{color:var(--cyan)}.t-v{color:var(--amber)}.t-c{color:#56647f}.t-ok{color:var(--green)}
+@media(max-width:900px){.about-grid{grid-template-columns:1fr}.terminal{transform:none}}
+
+/* pipeline */
+.pipe-wrap{margin-top:46px;position:relative}
+.pipe-line{position:absolute;left:4%;right:4%;top:50%;height:2px;background:var(--line2);overflow:hidden;z-index:0}
+.pipe-line::after{content:'';position:absolute;top:0;left:-30%;width:30%;height:100%;background:linear-gradient(90deg,transparent,var(--cyan),transparent);animation:flow 2.6s linear infinite}
+@keyframes flow{to{left:100%}}
+.pipe{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;position:relative;z-index:1;perspective:1200px}
+.step{background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:20px 14px;text-align:center;
+  transition:transform .35s,border-color .35s,box-shadow .35s}
+.step:hover{transform:translateY(-8px) rotateX(8deg);border-color:var(--cyan);box-shadow:0 22px 40px rgba(34,211,238,.16)}
+.step.active{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan),0 14px 36px rgba(34,211,238,.22)}
+.step .n{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.step .ic{width:44px;height:44px;margin:10px auto 10px;border-radius:12px;display:grid;place-items:center;background:rgba(34,211,238,.09);color:var(--cyan)}
+.step .ic svg{width:22px;height:22px}
+.step h4{font-size:15.5px;margin-bottom:5px}
+.step p{font-size:12.8px;color:var(--muted);line-height:1.45}
+@media(max-width:900px){.pipe{grid-template-columns:repeat(2,1fr)}.pipe-line{display:none}}
+.pipe-foot{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.pf{border:1px dashed var(--line2);border-radius:12px;padding:14px 16px;font-size:14px;color:var(--soft);background:rgba(12,19,34,.6)}
+.pf b{font-family:var(--mono);font-weight:400;color:var(--amber);font-size:13px;display:block;margin-bottom:2px}
+@media(max-width:900px){.pipe-foot{grid-template-columns:1fr}}
+
+/* experience */
+.timeline{position:relative;margin-top:34px;padding-left:38px}
+.timeline::before{content:'';position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--cyan),var(--violet),transparent)}
+.job{position:relative;background:rgba(12,19,34,.8);border:1px solid var(--line);border-radius:18px;padding:30px}
+.job::before{content:'';position:absolute;left:-38px;top:32px;width:18px;height:18px;border-radius:50%;background:var(--ink);border:3px solid var(--cyan);box-shadow:0 0 0 5px rgba(34,211,238,.15)}
+.job-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:baseline}
+.job h3{font-size:24px}
+.pill{font-family:var(--mono);font-size:12.5px;color:var(--amber);border:1px solid rgba(251,191,36,.35);background:rgba(251,191,36,.07);padding:4px 11px;border-radius:999px}
+.co{color:var(--muted);margin:4px 0 20px}
+.bul{list-style:none;display:grid;gap:11px}
+.bul li{position:relative;padding-left:26px;color:var(--soft)}
+.bul li::before{content:'';position:absolute;left:4px;top:.62em;width:8px;height:8px;border-radius:2px;background:var(--cyan);transform:rotate(45deg);box-shadow:0 0 8px rgba(34,211,238,.6)}
+.bul b{color:var(--text);font-weight:500}
+
+/* projects */
+.projects{display:grid;grid-template-columns:1.45fr 1fr;gap:22px;margin-top:34px}
+@media(max-width:900px){.projects{grid-template-columns:1fr}}
+.card{background:linear-gradient(160deg,rgba(16,26,46,.94),rgba(12,19,34,.94));border:1px solid var(--line);border-radius:20px;padding:32px;
+  transition:transform .15s ease-out,border-color .3s;transform-style:preserve-3d;position:relative;overflow:hidden}
+.card:hover{border-color:var(--line2)}
+.card .glow{position:absolute;width:320px;height:320px;border-radius:50%;filter:blur(80px);opacity:.16;right:-90px;top:-90px;pointer-events:none}
+.card .tag{font-family:var(--mono);font-size:12px;color:var(--violet);margin-bottom:8px}
+.card h3{font-size:27px;margin-bottom:6px}
+.card .desc{color:var(--muted);margin-bottom:18px;font-size:15px}
+.card .bul li{font-size:15px}
+.split{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:22px}
+.split div{border:1px solid var(--line);border-radius:12px;padding:12px 8px;text-align:center;background:rgba(6,10,19,.6)}
+.split b{display:block;font-size:24px;line-height:1.1}
+.split span{font-size:11.5px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chip{font-family:var(--mono);font-size:12px;padding:5px 11px;border-radius:999px;border:1px solid var(--line2);color:#b7c3db;background:rgba(6,10,19,.55);transition:.2s}
+.chip:hover{border-color:var(--cyan);color:var(--cyan)}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:34px}
+.sk{background:rgba(12,19,34,.85);border:1px solid var(--line);border-radius:16px;padding:22px;transition:transform .3s,border-color .3s}
+.sk:hover{transform:translateY(-6px);border-color:var(--line2)}
+.sk-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sk-h .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(34,211,238,.09);color:var(--cyan)}
+.sk-h .ic svg{width:19px;height:19px}
+.sk h4{font-size:16px}
+.sk .chips{margin-top:0}
+
+/* education */
+.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:34px}
+.edu div{background:rgba(12,19,34,.85);border:1px solid var(--line);border-radius:16px;padding:24px;position:relative;overflow:hidden}
+.edu div::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(var(--cyan),var(--violet))}
+.edu .yr{font-family:var(--mono);font-size:13px;color:var(--cyan)}
+.edu h4{font-size:18px;margin:8px 0 4px}
+.edu p{color:var(--muted);font-size:14.5px}
+
+/* contact */
+.contact-box{background:linear-gradient(150deg,rgba(16,26,46,.95),rgba(10,16,30,.95));border:1px solid var(--line2);border-radius:24px;padding:60px 40px;text-align:center;position:relative;overflow:hidden}
+.contact-box::before{content:'';position:absolute;inset:-1px;background:radial-gradient(ellipse at 50% 0%,rgba(34,211,238,.16),transparent 60%);pointer-events:none}
+.contact-box h2{font-size:clamp(32px,5vw,56px)}
+.contact-box p{color:var(--muted);max-width:560px;margin:0 auto 32px;font-size:17px}
+.links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;position:relative}
+.copied{font-family:var(--mono);font-size:13px;color:var(--green);margin-top:16px;height:18px}
+
+footer{padding:34px 6vw;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-family:var(--mono);font-size:12.5px;color:#56647f;background:rgba(6,10,19,.85)}
+.to-top{position:fixed;right:24px;bottom:24px;z-index:40;width:46px;height:46px;border-radius:12px;border:1px solid var(--line2);background:rgba(12,19,34,.9);color:var(--cyan);
+  display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:.3s}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top svg{width:20px;height:20px}
+
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<div class="fallback-bg"></div>
+<canvas id="bg" aria-hidden="true"></canvas>
+<div class="veil"></div>
+
+<nav id="nav">
+  <a href="#top" class="logo"><span class="mark">∞</span>adithya<span>@devops</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#pipeline">Pipeline</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="resume.pdf" class="resume-btn" target="_blank" rel="noopener" data-external>Resume</a></li>
+  </ul>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+  </button>
+</nav>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div class="status"><i></i> Open to DevOps &amp; Platform roles</div>
+      <div class="hello">$ echo "Hi, I'm"</div>
+      <h1>Masaram<br><span class="grad">Adithya Ram</span></h1>
+      <div class="role">&gt; <b id="typed"></b><span class="cursor"></span></div>
+      <p class="lead">DevOps Engineer with <b>2+ years</b> of experience automating CI/CD and running <b>90+ containerized microservices</b> across Alpha, Pre-Prod and Production, including GPU-powered AI inference on Kubernetes.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">View my work
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="#contact">Contact me</a>
+      </div>
+      <div class="socials">
+        <a href="https://github.com/aaadiram" target="_blank" rel="noopener" aria-label="GitHub" data-external><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.4-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+        <a href="https://www.linkedin.com/in/masaram-adithya-ram-605b0722b/" target="_blank" rel="noopener" aria-label="LinkedIn" data-external><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a>
+        <a href="mailto:aaadiram4444@gmail.com" aria-label="Email" data-external><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+      </div>
+      <div class="scroll-ind"><span class="mouse"></span> scroll to explore</div>
+    </div>
+  </section>
+</main>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Jenkins</span><span>Docker</span><span>Docker Compose</span><span>Kubernetes (k3s)</span><span>NVIDIA NIM</span><span>Kafka</span><span>Kong Gateway</span><span>Keycloak</span><span>ELK Stack</span><span>GitHub Actions</span><span>DockerHub</span><span>Linux</span><span>Nginx</span><span>NFS</span>
+    <span>Jenkins</span><span>Docker</span><span>Docker Compose</span><span>Kubernetes (k3s)</span><span>NVIDIA NIM</span><span>Kafka</span><span>Kong Gateway</span><span>Keycloak</span><span>ELK Stack</span><span>GitHub Actions</span><span>DockerHub</span><span>Linux</span><span>Nginx</span><span>NFS</span>
+  </div>
+</div>
+
+<div class="content">
+  <!-- STATS -->
+  <section style="padding-top:80px;padding-bottom:20px">
+    <div class="stats reveal">
+      <div class="stat tilt" style="--c:var(--cyan)"><div class="num" data-count="90" data-suffix="+">0</div><div class="lbl">Containers in production</div></div>
+      <div class="stat tilt" style="--c:var(--blue)"><div class="num" data-count="35" data-suffix="+">0</div><div class="lbl">Services with CI/CD</div></div>
+      <div class="stat tilt" style="--c:var(--violet)"><div class="num" data-count="19">0</div><div class="lbl">GPU AI services</div></div>
+      <div class="stat tilt" style="--c:var(--amber)"><div class="num" data-count="3">0</div><div class="lbl">Environments managed</div></div>
+      <div class="stat tilt" style="--c:var(--green)"><div class="num" data-count="40" data-suffix="+">0</div><div class="lbl">Kafka topics automated</div></div>
+      <div class="stat tilt" style="--c:var(--cyan)"><div class="num" data-count="12">0</div><div class="lbl">Services auto-built by one library release</div></div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-grid">
+      <div class="reveal">
+        <div class="eyebrow">01 / about</div>
+        <h2>I turn a <em>git push</em> into a running platform.</h2>
+        <p>I'm a DevOps Engineer at <b>L&amp;T Technology Services</b> and a Computer Science graduate of <b>NIT Calicut</b>. I own CI/CD and deployments for <b>AgenticIQ</b>, an AI microservices platform of more than 90 containers.</p>
+        <p>Every service ships through Jenkins: build, version, push to DockerHub, deploy. That covers CPU backend servers and GPU servers, where inference runs on Kubernetes (k3s) with NVIDIA's GPU and NIM Operators.</p>
+        <p>I like releases that are boring in the best way: automated, versioned, and easy to roll back.</p>
+        <div class="facts">
+          <div class="fact"><small>current role</small><b>DevOps Engineer, LTTS</b></div>
+          <div class="fact"><small>experience</small><b>2+ years</b></div>
+          <div class="fact"><small>education</small><b>B.Tech CSE, NIT Calicut</b></div>
+          <div class="fact"><small>location</small><b>India</b></div>
+        </div>
+      </div>
+      <div class="terminal reveal">
+        <div class="term-bar"><i></i><i></i><i></i><span>adithya@prod: ~</span></div>
+        <div class="term-body" id="term"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIPELINE -->
+  <section id="pipeline">
+    <div class="reveal">
+      <div class="eyebrow">02 / how I ship</div>
+      <h2>The CI/CD pipeline I <em>built</em></h2>
+      <p class="sub">One push flows all the way to running containers. The branch decides whether it lands in Pre-Prod or Production.</p>
+    </div>
+    <div class="pipe-wrap reveal">
+      <div class="pipe-line"></div>
+      <div class="pipe" id="pipe">
+        <div class="step"><div class="n">01</div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="9" r="2.5"/><path d="M6 8.5v7M18 11.5c0 3-4 3.5-9.5 5"/></svg></div><h4>Git push</h4><p>Push to the environment branch</p></div>
+        <div class="step"><div class="n">02</div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg></div><h4>Jenkins</h4><p>Webhook triggers the pipeline</p></div>
+        <div class="step"><div class="n">03</div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="8" cy="14" r="4"/><path d="M11 11l8-8M16 6l3 3M14 8l2 2"/></svg></div><h4>Secrets</h4><p>.env from Jenkins credentials</p></div>
+        <div class="step"><div class="n">04</div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 7.5l9 4.5 9-4.5L12 3z"/><path d="M3 12l9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg></div><h4>Build &amp; tag</h4><p>Image tagged vN and latest</p></div>
+        <div class="step"><div class="n">05</div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 9a4 4 0 0 1-1 8"/><path d="M12 12v8M9 15l3-3 3 3"/></svg></div><h4>DockerHub</h4><p>Versioned images pushed</p></div>
+        <div class="step"><div class="n">06</div><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M9 12l3 3M14.5 4.5c2-2 6-1.5 6-1.5s.5 4-1.5 6L13 15.5 8.5 11 14.5 4.5z"/></svg></div><h4>Deploy</h4><p>Compose up, Kong synced</p></div>
+      </div>
+      <div class="pipe-foot">
+        <div class="pf"><b>rollback</b>Redeploy the previous &lt;service&gt;-vN tag in minutes.</div>
+        <div class="pf"><b>shared library</b>One db-man release auto-builds 12 dependent services.</div>
+        <div class="pf"><b>gpu check</b>nvidia-smi gate before AI services go live.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="reveal">
+      <div class="eyebrow">03 / experience</div>
+      <h2>Where I've <em>worked</em></h2>
+    </div>
+    <div class="timeline reveal">
+      <div class="job">
+        <div class="job-head"><h3>DevOps Engineer</h3><span class="pill">Oct 2024 – Present</span></div>
+        <div class="co">L&amp;T Technology Services · India</div>
+        <ul class="bul">
+          <li>Managed releases of <b>90+ services</b> across 3 environments (Alpha, Pre-Prod, Production) on Yotta servers, using tag-based image versioning for fast rollback and quick recovery from failed releases.</li>
+          <li>Built and maintained <b>Jenkins</b> and GitHub Actions CI/CD pipelines for 35+ Python, Java (Spring Boot) and Node.js services, automating builds, DockerHub pushes and deployments.</li>
+          <li>Containerized and orchestrated multi-service stacks with <b>Docker</b> and <b>Docker Compose</b> across backend (CPU) and GPU servers.</li>
+          <li>Secured 35+ microservice APIs with <b>Kong Gateway</b> (declarative config via decK) and <b>Keycloak</b> using JWT and SSL/TLS.</li>
+          <li>Deployed GPU-enabled AI/ML workloads with the NVIDIA Container Toolkit and <b>Kubernetes (k3s)</b> using the GPU and NIM Operators.</li>
+          <li>Automated environment configuration and managed secrets as Jenkins credentials through shell scripting.</li>
+          <li>Resolved production incidents across containers, networking and storage with backend, AI/ML and frontend teams.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="reveal">
+      <div class="eyebrow">04 / projects</div>
+      <h2>Platforms I've <em>shipped</em></h2>
+    </div>
+    <div class="projects">
+      <div class="card tilt reveal">
+        <div class="glow" style="background:var(--violet)"></div>
+        <div class="tag">flagship · AI microservices platform</div>
+        <h3>AgenticIQ</h3>
+        <p class="desc">An agentic-AI platform running across CPU backend and GPU servers in three environments.</p>
+        <div class="split">
+          <div><b style="color:var(--cyan)">90+</b><span>containers</span></div>
+          <div><b style="color:var(--blue)">35</b><span>backend</span></div>
+          <div><b style="color:var(--violet)">19</b><span>GPU AI</span></div>
+          <div><b style="color:var(--amber)">34</b><span>infra</span></div>
+        </div>
+        <ul class="bul">
+          <li>Engineered <b>Jenkins</b> CI/CD so each push builds a versioned image, pushes to DockerHub and triggers deployment.</li>
+          <li>Built a shared-library pipeline that publishes to GitHub Packages and auto-triggers builds for <b>12 dependent services</b>.</li>
+          <li>Set up GPU inference on <b>k3s</b> with NVIDIA GPU and NIM Operators, serving vLLM, GraphRAG, fine-tuning and OCR.</li>
+          <li>Automated <b>40+ Kafka topics</b> with dead-letter topics, and scaled Docling to 3 replicas behind Nginx.</li>
+          <li>Ran ELK logging, Langfuse tracing, OpenMetadata and Trino, with shared NFS storage for models.</li>
+        </ul>
+        <div class="chips"><span class="chip">Jenkins</span><span class="chip">Docker</span><span class="chip">k3s</span><span class="chip">NVIDIA NIM</span><span class="chip">Kafka</span><span class="chip">Kong</span><span class="chip">Keycloak</span><span class="chip">ELK</span><span class="chip">NFS</span></div>
+      </div>
+      <div class="card tilt reveal">
+        <div class="glow" style="background:var(--cyan)"></div>
+        <div class="tag">AI code review platform</div>
+        <h3>AICodeReview</h3>
+        <p class="desc">An AI-powered code review platform running on production servers.</p>
+        <ul class="bul">
+          <li>Deployed on Yotta production servers using <b>Docker</b> and <b>Docker Compose</b>.</li>
+          <li>Built <b>Jenkins</b> CI/CD for automated builds and deployments.</li>
+          <li>Integrated microservices through <b>Kafka</b> for asynchronous processing.</li>
+          <li>Secured APIs with <b>Kong Gateway</b> and <b>Keycloak</b> (JWT).</li>
+        </ul>
+        <div class="chips"><span class="chip">Docker</span><span class="chip">Jenkins</span><span class="chip">Kafka</span><span class="chip">Kong</span><span class="chip">Keycloak</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills">
+    <div class="reveal">
+      <div class="eyebrow">05 / skills</div>
+      <h2>My <em>toolbox</em></h2>
+    </div>
+    <div class="skills reveal">
+      <div class="sk"><div class="sk-h"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></div><h4>CI/CD &amp; DevOps</h4></div><div class="chips"><span class="chip">Jenkins</span><span class="chip">GitHub Actions</span><span class="chip">Git</span><span class="chip">Docker</span><span class="chip">Docker Compose</span><span class="chip">DockerHub</span><span class="chip">Kubernetes (k3s)</span></div></div>
+      <div class="sk"><div class="sk-h"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5.5" rx="7.5" ry="2.8"/><path d="M4.5 5.5v13c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8v-13M4.5 12c0 1.5 3.4 2.8 7.5 2.8s7.5-1.3 7.5-2.8"/></svg></div><h4>Messaging &amp; Databases</h4></div><div class="chips"><span class="chip">Kafka</span><span class="chip">MongoDB</span><span class="chip">Neo4j</span><span class="chip">Cassandra</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">MySQL</span><span class="chip">Elasticsearch</span></div></div>
+      <div class="sk"><div class="sk-h"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 7h18v4H3zM3 13h18v4H3z"/><path d="M7 9h.01M7 15h.01"/></svg></div><h4>Vector DBs &amp; Storage</h4></div><div class="chips"><span class="chip">Milvus</span><span class="chip">Qdrant</span><span class="chip">ChromaDB</span><span class="chip">MinIO</span><span class="chip">SeaweedFS</span><span class="chip">NFS</span></div></div>
+      <div class="sk"><div class="sk-h"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h4>Observability &amp; Data</h4></div><div class="chips"><span class="chip">ELK Stack</span><span class="chip">Langfuse</span><span class="chip">OpenMetadata</span><span class="chip">Airflow</span><span class="chip">Trino</span></div></div>
+      <div class="sk"><div class="sk-h"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></div><h4>Security &amp; Gateway</h4></div><div class="chips"><span class="chip">Kong (decK)</span><span class="chip">Keycloak</span><span class="chip">JWT / OAuth2</span><span class="chip">SSL/TLS</span><span class="chip">Nginx</span></div></div>
+      <div class="sk"><div class="sk-h"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div><h4>Infrastructure &amp; AI</h4></div><div class="chips"><span class="chip">Linux</span><span class="chip">NVIDIA GPU Operator</span><span class="chip">NIM Operator</span><span class="chip">Container Toolkit</span><span class="chip">vLLM</span></div></div>
+      <div class="sk"><div class="sk-h"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 4l-4 16"/></svg></div><h4>Languages</h4></div><div class="chips"><span class="chip">Python</span><span class="chip">Bash</span><span class="chip">SQL</span><span class="chip">C++</span></div></div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" style="padding-top:40px">
+    <div class="reveal">
+      <div class="eyebrow">06 / education</div>
+      <h2>Where I <em>studied</em></h2>
+    </div>
+    <div class="edu reveal">
+      <div><div class="yr">2020 – 2024</div><h4>B.Tech, Computer Science &amp; Engineering</h4><p>National Institute of Technology, Calicut</p></div>
+      <div><div class="yr">2018 – 2020</div><h4>Senior Secondary (12th)</h4><p>G.B.R Junior College (BIEAP)</p></div>
+      <div><div class="yr">2018</div><h4>Secondary (10th)</h4><p>Narayana E-Techno School (AP SSC)</p></div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="contact-box reveal">
+      <div class="eyebrow" style="justify-content:center">07 / contact</div>
+      <h2>Let's build something <em>reliable</em>.</h2>
+      <p>I'm open to DevOps and platform engineering roles. Email is the fastest way to reach me.</p>
+      <div class="links">
+        <button class="btn primary" id="copyEmail" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>aaadiram4444@gmail.com</button>
+        <a class="btn ghost" href="https://www.linkedin.com/in/masaram-adithya-ram-605b0722b/" target="_blank" rel="noopener" data-external>LinkedIn</a>
+        <a class="btn ghost" href="https://github.com/aaadiram" target="_blank" rel="noopener" data-external>GitHub</a>
+        <a class="btn ghost" href="resume.pdf" target="_blank" rel="noopener" data-external>Download resume</a>
+      </div>
+      <div class="copied" id="copied"></div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <span>© 2026 Masaram Adithya Ram</span>
+  <span>built with HTML, CSS &amp; Three.js · deployed on GitHub Pages</span>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var nav = document.getElementById('nav');
+  var navH = function(){ return nav.offsetHeight || 68; };
+
+  /* ---------- navigation: smooth scroll that works everywhere ---------- */
+  function scrollToId(id){
+    var y = 0;
+    if(id && id !== 'top'){
+      var t = document.getElementById(id);
+      if(!t) return false;
+      y = t.getBoundingClientRect().top + window.pageYOffset - navH() + 2;
+    }
+    window.scrollTo({top: y, behavior: reduce ? 'auto' : 'smooth'});
+    try { history.replaceState(null, '', id && id !== 'top' ? '#' + id : location.pathname); } catch(e){}
+    return true;
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var id = a.getAttribute('href').slice(1);
+      if(scrollToId(id)){ e.preventDefault(); closeMenu(); }
+    });
+  });
+  if(location.hash){ setTimeout(function(){ scrollToId(location.hash.slice(1)); }, 120); }
+
+  /* mobile menu */
+  var menuBtn = document.getElementById('menuBtn');
+  function closeMenu(){ nav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }
+  menuBtn.addEventListener('click', function(){
+    var open = nav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+  document.querySelectorAll('[data-external]').forEach(function(a){ a.addEventListener('click', closeMenu); });
+
+  /* active section highlight */
+  var links = {};
+  document.querySelectorAll('.nav-links a[href^="#"]').forEach(function(a){ links[a.getAttribute('href').slice(1)] = a; });
+  var secIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting && links[e.target.id]){
+        Object.keys(links).forEach(function(k){ links[k].classList.remove('active'); });
+        links[e.target.id].classList.add('active');
+      }
+    });
+  }, {rootMargin: '-45% 0px -50% 0px'});
+  Object.keys(links).forEach(function(id){ var s = document.getElementById(id); if(s) secIO.observe(s); });
+
+  /* scroll progress, nav background, back to top */
+  var progress = document.getElementById('progress'), toTop = document.getElementById('toTop');
+  function onScroll(){
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var p = max > 0 ? window.pageYOffset / max : 0;
+    progress.style.width = (p * 100) + '%';
+    nav.classList.toggle('scrolled', window.pageYOffset > 20);
+    toTop.classList.toggle('show', window.pageYOffset > 600);
+    if(window.pageYOffset < 200){ Object.keys(links).forEach(function(k){ links[k].classList.remove('active'); }); }
+  }
+  window.addEventListener('scroll', onScroll, {passive: true}); onScroll();
+  toTop.addEventListener('click', function(){ scrollToId('top'); });
+
+  /* ---------- typed role ---------- */
+  var roles = ['DevOps Engineer', 'CI/CD Automation', 'Docker & Kubernetes', 'GPU AI Infrastructure', 'Platform Reliability'];
+  var el = document.getElementById('typed'), ri = 0, ci = 0, del = false;
+  function type(){
+    var w = roles[ri];
+    el.textContent = w.slice(0, ci);
+    if(!del && ci < w.length){ ci++; setTimeout(type, 70); }
+    else if(!del){ del = true; setTimeout(type, 1600); }
+    else if(ci > 0){ ci--; setTimeout(type, 35); }
+    else { del = false; ri = (ri + 1) % roles.length; setTimeout(type, 300); }
+  }
+  if(reduce){ el.textContent = roles[0]; } else { type(); }
+
+  /* ---------- terminal typing ---------- */
+  var termLines = [
+    ['<span class="t-p">$</span> ', 'whoami'],
+    ['', '<span class="t-k">Masaram Adithya Ram</span> · DevOps Engineer @ LTTS'],
+    ['<span class="t-p">$</span> ', 'git push origin agenticiq-production'],
+    ['', '<span class="t-c">→ webhook received by Jenkins</span>'],
+    ['<span class="t-p">$</span> ', 'docker build -t agents:v128 . &amp;&amp; docker push'],
+    ['', '<span class="t-ok">✔</span> pushed <span class="t-v">agents-v128</span>, <span class="t-v">agents-latest</span>'],
+    ['<span class="t-p">$</span> ', 'docker compose up -d'],
+    ['', '<span class="t-ok">✔</span> <span class="t-v">90+</span> containers running'],
+    ['<span class="t-p">$</span> ', 'nvidia-smi --query-gpu=name --format=csv'],
+    ['', '<span class="t-ok">✔</span> GPU ready for inference'],
+    ['<span class="t-p">$</span> ', '<span class="cursor"></span>']
+  ];
+  var term = document.getElementById('term'), termStarted = false;
+  function runTerm(){
+    if(termStarted) return; termStarted = true;
+    if(reduce){ term.innerHTML = termLines.map(function(l){ return l[0] + l[1]; }).join('\n'); return; }
+    var i = 0, html = '';
+    (function next(){
+      if(i >= termLines.length) return;
+      html += (i ? '\n' : '') + termLines[i][0] + termLines[i][1];
+      term.innerHTML = html; i++;
+      setTimeout(next, termLines[i - 1][0] ? 650 : 380);
+    })();
+  }
+
+  /* ---------- reveal + counters ---------- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(!e.isIntersecting) return;
+      e.target.classList.add('in');
+      if(e.target.classList.contains('terminal')) runTerm();
+      e.target.querySelectorAll('[data-count]').forEach(function(n){
+        if(n.dataset.done) return; n.dataset.done = 1;
+        var end = +n.dataset.count, suf = n.dataset.suffix || '', t0 = null;
+        function step(ts){
+          if(!t0) t0 = ts;
+          var p = Math.min((ts - t0) / 1400, 1);
+          n.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))) + suf;
+          if(p < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+      io.unobserve(e.target);
+    });
+  }, {threshold: 0.12});
+  document.querySelectorAll('.reveal').forEach(function(r){ io.observe(r); });
+
+  /* ---------- 3D tilt ---------- */
+  if(window.matchMedia('(hover: hover)').matches){
+    document.querySelectorAll('.tilt').forEach(function(c){
+      c.addEventListener('mousemove', function(e){
+        var r = c.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        c.style.transform = 'perspective(1000px) rotateY(' + (x * 9) + 'deg) rotateX(' + (-y * 9) + 'deg) translateZ(4px)';
+      });
+      c.addEventListener('mouseleave', function(){ c.style.transform = ''; });
+    });
+  }
+
+  /* ---------- pipeline highlight loop ---------- */
+  var steps = document.querySelectorAll('#pipe .step'), si = 0;
+  if(!reduce && steps.length){
+    setInterval(function(){
+      steps.forEach(function(s){ s.classList.remove('active'); });
+      steps[si].classList.add('active'); si = (si + 1) % steps.length;
+    }, 850);
+  }
+
+  /* ---------- copy email ---------- */
+  var copyBtn = document.getElementById('copyEmail'), copied = document.getElementById('copied');
+  copyBtn.addEventListener('click', function(){
+    var email = 'aaadiram4444@gmail.com';
+    function done(ok){ copied.textContent = ok ? 'Email copied to clipboard ✔' : email; setTimeout(function(){ copied.textContent = ''; }, 2600); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(email).then(function(){ done(true); }, function(){ window.location.href = 'mailto:' + email; done(false); });
+    } else { window.location.href = 'mailto:' + email; done(false); }
+  });
+
+  /* ---------- THREE.js: DevOps infinity loop ---------- */
+  if(typeof THREE === 'undefined') return;
+  var canvas = document.getElementById('bg'), renderer;
+  try { renderer = new THREE.WebGLRenderer({canvas: canvas, antialias: true, alpha: true}); } catch(err){ return; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+
+  var scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x060a13, 0.022);
+  var camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 300);
+  camera.position.set(0, 2, 30);
+  scene.add(new THREE.AmbientLight(0x9fb3d9, 0.7));
+  var pl = new THREE.PointLight(0x22d3ee, 1.3, 90); pl.position.set(-12, 12, 18); scene.add(pl);
+  var pl2 = new THREE.PointLight(0xa78bfa, 1.0, 90); pl2.position.set(14, -8, 14); scene.add(pl2);
+
+  var world = new THREE.Group(); scene.add(world);
+  var loopGroup = new THREE.Group(); world.add(loopGroup);
+
+  /* lemniscate (infinity) curve */
+  var A = 9;
+  function Lemniscate(){ THREE.Curve.call(this); }
+  Lemniscate.prototype = Object.create(THREE.Curve.prototype);
+  Lemniscate.prototype.constructor = Lemniscate;
+  Lemniscate.prototype.getPoint = function(u){
+    var t = u * Math.PI * 2, s = Math.sin(t), c = Math.cos(t), d = 1 + s * s;
+    return new THREE.Vector3(A * c / d, A * s * c / d * 1.15, Math.sin(t * 2) * 1.2);
+  };
+  var curve = new Lemniscate();
+
+  var tube = new THREE.TubeGeometry(curve, 420, 0.22, 14, true);
+  var cols = [], cA = new THREE.Color(0x22d3ee), cB = new THREE.Color(0x3b82f6), cC = new THREE.Color(0xa78bfa), tmp = new THREE.Color();
+  var tp = tube.attributes.position;
+  for(var i = 0; i < tp.count; i++){
+    var k = (tp.getX(i) + A) / (2 * A);
+    if(k < 0.5) tmp.copy(cA).lerp(cB, k * 2); else tmp.copy(cB).lerp(cC, (k - 0.5) * 2);
+    cols.push(tmp.r, tmp.g, tmp.b);
+  }
+  tube.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+  loopGroup.add(new THREE.Mesh(tube, new THREE.MeshBasicMaterial({vertexColors: true})));
+  var glowTube = new THREE.TubeGeometry(curve, 300, 0.75, 12, true);
+  loopGroup.add(new THREE.Mesh(glowTube, new THREE.MeshBasicMaterial({color: 0x22d3ee, transparent: true, opacity: 0.06, depthWrite: false})));
+
+  /* flowing particles */
+  var flow = [], fGeo = new THREE.SphereGeometry(0.16, 10, 10);
+  for(var f = 0; f < 70; f++){
+    var fm = new THREE.Mesh(fGeo, new THREE.MeshBasicMaterial({color: f % 3 === 0 ? 0xffffff : (f % 3 === 1 ? 0x22d3ee : 0xa78bfa)}));
+    fm.userData = {u: Math.random(), speed: 0.0007 + Math.random() * 0.0012};
+    loopGroup.add(fm); flow.push(fm);
+  }
+
+  /* stage nodes + labels */
+  function makeLabel(text, color, h, weight){
+    var c = document.createElement('canvas'); c.width = 512; c.height = 128;
+    var x = c.getContext('2d');
+    x.font = (weight || 600) + ' 62px "Space Grotesk", system-ui, sans-serif';
+    x.fillStyle = color; x.textAlign = 'center'; x.textBaseline = 'middle';
+    x.shadowColor = color; x.shadowBlur = 18;
+    x.fillText(text, 256, 66);
+    var tex = new THREE.CanvasTexture(c);
+    var sp = new THREE.Sprite(new THREE.SpriteMaterial({map: tex, transparent: true, depthWrite: false}));
+    sp.scale.set(h * 4, h, 1);
+    return sp;
+  }
+  var stages = [
+    ['PLAN', 0.3125], ['CODE', 0.4375], ['BUILD', 0.5625], ['TEST', 0.6875],
+    ['RELEASE', 0.8125], ['DEPLOY', 0.9375], ['OPERATE', 0.0625], ['MONITOR', 0.1875]
+  ];
+  var nodeMeshes = [];
+  function buildLabels(){
+    stages.forEach(function(st, idx){
+      var p = curve.getPointAt(st[1]);
+      var center = new THREE.Vector3(p.x < 0 ? -A * 0.55 : A * 0.55, 0, 0);
+      var dir = p.clone().sub(center); dir.z = 0; dir.normalize();
+      var col = idx < 4 ? '#67e8f9' : '#c4b5fd';
+      var node = new THREE.Mesh(new THREE.OctahedronGeometry(0.42, 0), new THREE.MeshStandardMaterial({color: 0x0c1322, emissive: idx < 4 ? 0x22d3ee : 0xa78bfa, emissiveIntensity: 0.9, metalness: 0.3, roughness: 0.4}));
+      node.position.copy(p); loopGroup.add(node); nodeMeshes.push(node);
+      var lab = makeLabel(st[0], col, 0.95);
+      lab.position.copy(p).add(dir.multiplyScalar(1.9)); lab.position.z += 0.4;
+      loopGroup.add(lab);
+    });
+    var dev = makeLabel('DEV', 'rgba(103,232,249,0.55)', 2.2, 700); dev.position.set(-A * 0.55, 0, -0.5); loopGroup.add(dev);
+    var ops = makeLabel('OPS', 'rgba(196,181,253,0.55)', 2.2, 700); ops.position.set(A * 0.55, 0, -0.5); loopGroup.add(ops);
+  }
+  if(document.fonts && document.fonts.ready){ document.fonts.ready.then(buildLabels, buildLabels); } else { buildLabels(); }
+
+  /* floating containers */
+  var boxGeo = new THREE.BoxGeometry(1.1, 0.65, 0.65), edgeGeo = new THREE.EdgesGeometry(boxGeo), boxes = [];
+  var palette = [0x22d3ee, 0x3b82f6, 0xa78bfa, 0xfbbf24];
+  for(var b = 0; b < 34; b++){
+    var colr = palette[b % palette.length];
+    var m = new THREE.Mesh(boxGeo, new THREE.MeshStandardMaterial({color: 0x0c1322, emissive: colr, emissiveIntensity: 0.06, metalness: 0.5, roughness: 0.5, transparent: true, opacity: 0.9}));
+    m.add(new THREE.LineSegments(edgeGeo, new THREE.LineBasicMaterial({color: colr, transparent: true, opacity: 0.75})));
+    var ang = Math.random() * Math.PI * 2, rad = 14 + Math.random() * 16;
+    m.position.set(Math.cos(ang) * rad, (Math.random() - 0.5) * 18, -8 - Math.random() * 22);
+    var sc = 0.6 + Math.random() * 0.9; m.scale.set(sc, sc, sc);
+    m.rotation.set(Math.random(), Math.random() * 3, Math.random() * 0.4);
+    m.userData = {base: m.position.y, ph: Math.random() * 6.28, rs: (Math.random() - 0.5) * 0.006};
+    world.add(m); boxes.push(m);
+  }
+
+  /* infrastructure grid floor */
+  var grid = new THREE.GridHelper(160, 64, 0x1d4ed8, 0x15223b);
+  grid.material.transparent = true; grid.material.opacity = 0.35;
+  grid.position.y = -11; scene.add(grid);
+
+  /* stars */
+  var sg = new THREE.BufferGeometry(), sArr = new Float32Array(800 * 3);
+  for(var q = 0; q < sArr.length; q++) sArr[q] = (Math.random() - 0.5) * 160;
+  sg.setAttribute('position', new THREE.BufferAttribute(sArr, 3));
+  var stars = new THREE.Points(sg, new THREE.PointsMaterial({color: 0x4b5d85, size: 0.14}));
+  scene.add(stars);
+
+  function layout(){
+    var wide = window.innerWidth > 900;
+    loopGroup.position.set(wide ? 9 : 0, wide ? 0.5 : 3, wide ? 0 : -8);
+    var s = wide ? 1 : 0.75; loopGroup.scale.set(s, s, s);
+  }
+  layout();
+
+  var mx = 0, my = 0, tx = 0, ty = 0, sy = 0;
+  window.addEventListener('mousemove', function(e){ mx = e.clientX / window.innerWidth - 0.5; my = e.clientY / window.innerHeight - 0.5; });
+  window.addEventListener('scroll', function(){ sy = window.pageYOffset; }, {passive: true});
+  window.addEventListener('resize', function(){
+    camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight); layout();
+  });
+
+  var K = reduce ? 0.15 : 1, clock = new THREE.Clock();
+  function tick(){
+    var t = clock.getElapsedTime() * K;
+    tx += (mx - tx) * 0.05; ty += (my - ty) * 0.05;
+    var sp = Math.min(sy / window.innerHeight, 3);
+    loopGroup.rotation.y = tx * 0.9 + Math.sin(t * 0.25) * 0.18 + sp * 0.5;
+    loopGroup.rotation.x = -0.18 + ty * 0.5 + sp * 0.12;
+    world.rotation.y = tx * 0.15;
+    camera.position.z = 30 + sp * 6;
+    camera.position.y = 2 - sp * 2.5;
+    camera.lookAt(0, -sp * 1.5, 0);
+    grid.position.z = (t * 2) % 2.5;
+
+    flow.forEach(function(p){
+      p.userData.u = (p.userData.u + p.userData.speed * K) % 1;
+      p.position.copy(curve.getPointAt(p.userData.u));
+    });
+    nodeMeshes.forEach(function(n, i){ n.rotation.y = t * 1.2 + i; n.rotation.x = t * 0.6; });
+    boxes.forEach(function(m){
+      m.position.y = m.userData.base + Math.sin(t + m.userData.ph) * 0.5;
+      m.rotation.y += m.userData.rs * K;
+    });
+    stars.rotation.y = t * 0.008;
+    renderer.render(scene, camera);
+    requestAnimationFrame(tick);
+  }
+  document.querySelector('.fallback-bg').style.opacity = '0.5';
+  tick();
+})();
+</script>
+</body>
+</html>
